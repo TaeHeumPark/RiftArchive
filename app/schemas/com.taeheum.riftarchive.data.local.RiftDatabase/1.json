@@ -1,0 +1,146 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "8ef140a9328c62d938b4be465df17073",
+    "entities": [
+      {
+        "tableName": "matches",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`matchId` TEXT NOT NULL, `playerPuuid` TEXT NOT NULL, `gameStartedAt` INTEGER NOT NULL, `durationSeconds` INTEGER NOT NULL, `queueId` INTEGER NOT NULL, `gameVersion` TEXT NOT NULL, `championId` INTEGER NOT NULL, `championName` TEXT NOT NULL, `win` INTEGER NOT NULL, `kills` INTEGER NOT NULL, `deaths` INTEGER NOT NULL, `assists` INTEGER NOT NULL, `creepScore` INTEGER NOT NULL, `goldEarned` INTEGER NOT NULL, `visionScore` INTEGER NOT NULL, PRIMARY KEY(`matchId`, `playerPuuid`))",
+        "fields": [
+          {
+            "fieldPath": "matchId",
+            "columnName": "matchId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "playerPuuid",
+            "columnName": "playerPuuid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gameStartedAt",
+            "columnName": "gameStartedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "durationSeconds",
+            "columnName": "durationSeconds",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "queueId",
+            "columnName": "queueId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gameVersion",
+            "columnName": "gameVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "championId",
+            "columnName": "championId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "championName",
+            "columnName": "championName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "win",
+            "columnName": "win",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kills",
+            "columnName": "kills",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deaths",
+            "columnName": "deaths",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "assists",
+            "columnName": "assists",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "creepScore",
+            "columnName": "creepScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "goldEarned",
+            "columnName": "goldEarned",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "visionScore",
+            "columnName": "visionScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "matchId",
+            "playerPuuid"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_matches_playerPuuid_gameStartedAt",
+            "unique": false,
+            "columnNames": [
+              "playerPuuid",
+              "gameStartedAt"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_matches_playerPuuid_gameStartedAt` ON `${TABLE_NAME}` (`playerPuuid`, `gameStartedAt`)"
+          },
+          {
+            "name": "index_matches_queueId",
+            "unique": false,
+            "columnNames": [
+              "queueId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_matches_queueId` ON `${TABLE_NAME}` (`queueId`)"
+          },
+          {
+            "name": "index_matches_championId",
+            "unique": false,
+            "columnNames": [
+              "championId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_matches_championId` ON `${TABLE_NAME}` (`championId`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '8ef140a9328c62d938b4be465df17073')"
+    ]
+  }
+}
