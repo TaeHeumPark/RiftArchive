@@ -1,0 +1,40 @@
+import os
+import unittest
+from unittest.mock import patch
+
+import httpx
+
+from rift_collector.config import Settings
+from rift_collector.riot import RiotClient
+
+
+class SettingsTests(unittest.TestCase):
+    def test_loads_required_values(self) -> None:
+        env = {
+            "RIOT_API_KEY": "riot",
+            "SUPABASE_URL": "https://example.supabase.co/",
+            "SUPABASE_SECRET_KEY": "secret",
+            "RIOT_GAME_NAME": "Player Name",
+            "RIOT_TAG_LINE": "KR1",
+        }
+        with patch.dict(os.environ, env, clear=True):
+            settings = Settings.from_env()
+        self.assertEqual(settings.supabase_url, "https://example.supabase.co")
+        self.assertEqual(settings.regional_route, "asia")
+
+
+class RiotClientTests(unittest.TestCase):
+    def test_resolves_encoded_riot_id(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            self.assertIn("Player%20Name/KR1", str(request.url))
+            return httpx.Response(
+                200,
+                json={"puuid": "p-123", "gameName": "Player Name", "tagLine": "KR1"},
+            )
+
+        client = RiotClient("key", client=httpx.Client(transport=httpx.MockTransport(handler)))
+        self.assertEqual(client.resolve_account("Player Name", "KR1")["puuid"], "p-123")
+
+
+if __name__ == "__main__":
+    unittest.main()
