@@ -46,3 +46,31 @@ class RiotClient:
             "gameName": str(payload.get("gameName", game_name)),
             "tagLine": str(payload.get("tagLine", tag_line)),
         }
+
+    def list_match_ids(
+        self,
+        puuid: str,
+        *,
+        start_time: int,
+        end_time: int,
+        page_size: int = 100,
+    ) -> list[str]:
+        result: list[str] = []
+        offset = 0
+        size = min(max(page_size, 1), 100)
+        while True:
+            page = self._get(
+                f"/lol/match/v5/matches/by-puuid/{quote(puuid, safe='')}/ids",
+                params={
+                    "startTime": start_time,
+                    "endTime": end_time,
+                    "start": offset,
+                    "count": size,
+                },
+            )
+            ids = [str(match_id) for match_id in page]
+            result.extend(ids)
+            if len(ids) < size:
+                break
+            offset += len(ids)
+        return result
