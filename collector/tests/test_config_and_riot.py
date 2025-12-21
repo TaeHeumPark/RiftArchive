@@ -35,6 +35,23 @@ class RiotClientTests(unittest.TestCase):
         client = RiotClient("key", client=httpx.Client(transport=httpx.MockTransport(handler)))
         self.assertEqual(client.resolve_account("Player Name", "KR1")["puuid"], "p-123")
 
+    def test_paginates_until_short_page(self) -> None:
+        offsets: list[int] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            offset = int(request.url.params["start"])
+            offsets.append(offset)
+            count = int(request.url.params["count"])
+            rows = [f"KR_{index}" for index in range(offset, offset + count)]
+            if offset >= 200:
+                rows = rows[:3]
+            return httpx.Response(200, json=rows)
+
+        client = RiotClient("key", client=httpx.Client(transport=httpx.MockTransport(handler)))
+        ids = client.list_match_ids("p", start_time=1, end_time=2)
+        self.assertEqual(len(ids), 203)
+        self.assertEqual(offsets, [0, 100, 200])
+
 
 if __name__ == "__main__":
     unittest.main()
