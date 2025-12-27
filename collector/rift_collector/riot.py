@@ -74,3 +74,9 @@ class RiotClient:
                 break
             offset += len(ids)
         return result
+
+    def get_match(self, match_id: str) -> dict[str, Any]:
+        payload = self._get(f"/lol/match/v5/matches/{quote(match_id, safe='')}")
+        if not isinstance(payload, dict):
+            raise RiotApiError("Riot match response was not an object")
+        return payload
