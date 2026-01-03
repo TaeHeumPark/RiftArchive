@@ -52,6 +52,21 @@ class RiotClientTests(unittest.TestCase):
         self.assertEqual(len(ids), 203)
         self.assertEqual(offsets, [0, 100, 200])
 
+    def test_retries_rate_limited_requests(self) -> None:
+        responses = iter([
+            httpx.Response(429, headers={"Retry-After": "0.25"}),
+            httpx.Response(200, json={"metadata": {}, "info": {}}),
+        ])
+        delays: list[float] = []
+        transport = httpx.MockTransport(lambda request: next(responses))
+        client = RiotClient(
+            "key",
+            client=httpx.Client(transport=transport),
+            sleeper=delays.append,
+        )
+        self.assertIn("metadata", client.get_match("KR_1"))
+        self.assertEqual(delays, [0.25])
+
 
 if __name__ == "__main__":
     unittest.main()
