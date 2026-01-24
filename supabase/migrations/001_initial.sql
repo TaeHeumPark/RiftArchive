@@ -24,3 +24,13 @@ create index if not exists matches_player_queue_idx
     on public.matches (player_puuid, queue_id);
 create index if not exists matches_player_champion_idx
     on public.matches (player_puuid, champion_id);
+
+alter table public.matches enable row level security;
+revoke all on table public.matches from anon, authenticated;
+grant select on table public.matches to anon, authenticated;
+grant select, insert, update, delete on table public.matches to service_role;
+
+create policy "public can read archived matches"
+    on public.matches for select to anon, authenticated using (true);
+
+-- Writes are reserved for the secret key used by the scheduled collector.
