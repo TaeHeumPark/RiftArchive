@@ -2,6 +2,7 @@ import unittest
 from datetime import datetime, timezone
 
 from rift_collector.sync_core import collect_window
+from rift_collector.sync_recent import recent_window
 
 
 class FakeRiot:
@@ -45,3 +46,9 @@ class SyncCoreTests(unittest.TestCase):
         self.assertEqual(count, 1)
         self.assertEqual(riot.window, ("p", int(start.timestamp()), int(end.timestamp())))
         self.assertEqual(database.rows[0]["match_id"], "KR_1")
+
+    def test_recent_window_keeps_overlap_for_late_matches(self) -> None:
+        now = datetime(2026, 2, 7, 1, 0, tzinfo=timezone.utc)
+        start, end = recent_window(now, 36)
+        self.assertEqual((end - start).total_seconds(), 36 * 3600)
+        self.assertEqual(end, now)
