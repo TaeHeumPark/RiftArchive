@@ -1,0 +1,40 @@
+name: Sync recent Riot matches
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: Lookback window in hours
+        required: false
+        default: "36"
+  schedule:
+    - cron: "20 18 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: collector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: collector/pyproject.toml
+      - run: python -m pip install .
+      - name: Fetch and store recent matches
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          RIOT_GAME_NAME: ${{ secrets.RIOT_GAME_NAME }}
+          RIOT_TAG_LINE: ${{ secrets.RIOT_TAG_LINE }}
+          RIOT_REGIONAL_ROUTE: asia
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          LOOKBACK_HOURS: ${{ inputs.hours || '36' }}
+        run: rift-sync
