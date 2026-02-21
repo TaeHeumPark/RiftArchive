@@ -34,3 +34,19 @@ create policy "public can read archived matches"
     on public.matches for select to anon, authenticated using (true);
 
 -- Writes are reserved for the secret key used by the scheduled collector.
+
+create table if not exists public.sync_runs (
+    id bigint generated always as identity primary key,
+    started_at timestamptz not null default now(),
+    finished_at timestamptz,
+    window_start timestamptz not null,
+    window_end timestamptz not null,
+    matches_processed integer,
+    status text not null default 'running'
+        check (status in ('running', 'succeeded', 'failed')),
+    error_message text
+);
+
+alter table public.sync_runs enable row level security;
+revoke all on table public.sync_runs from anon, authenticated;
+grant select, insert, update, delete on table public.sync_runs to service_role;
