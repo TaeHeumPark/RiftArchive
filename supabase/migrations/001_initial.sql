@@ -50,3 +50,17 @@ create table if not exists public.sync_runs (
 alter table public.sync_runs enable row level security;
 revoke all on table public.sync_runs from anon, authenticated;
 grant select, insert, update, delete on table public.sync_runs to service_role;
+
+create or replace view public.player_overview
+with (security_invoker = true) as
+select
+    player_puuid,
+    count(*)::integer as match_count,
+    count(*) filter (where win)::integer as wins,
+    max(game_started_at) as latest_match_at,
+    round(avg(kills + assists)::numeric, 2) as average_kill_participation_numerator,
+    round(avg(greatest(deaths, 1))::numeric, 2) as average_deaths
+from public.matches
+group by player_puuid;
+
+grant select on public.player_overview to anon, authenticated;
