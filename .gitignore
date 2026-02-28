@@ -11,3 +11,4 @@ captures/
 collector/.venv/
 collector/__pycache__/
 *.py[cod]
+*.egg-info/
