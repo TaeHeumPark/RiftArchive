@@ -1,0 +1,50 @@
+package com.taeheum.riftarchive.ui.archive
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.taeheum.riftarchive.domain.model.MatchSummary
+import com.taeheum.riftarchive.domain.model.queueTypeOf
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+@Composable
+fun MatchCard(
+    match: MatchSummary,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(modifier = modifier.fillMaxWidth().clickable(onClick = onClick)) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            ChampionIcon(match)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(match.championName, fontWeight = FontWeight.Bold)
+                Text(queueTypeOf(match.queueId).label)
+                Text(formatMatchTime(match.gameStartedAt))
+            }
+            Column {
+                Text(if (match.win) "승리" else "패배", fontWeight = FontWeight.Bold)
+                Text("%d / %d / %d".format(match.kills, match.deaths, match.assists))
+                Text("CS %d".format(match.creepScore))
+            }
+        }
+    }
+}
+
+private fun formatMatchTime(epochMillis: Long): String =
+    DateTimeFormatter.ofPattern("MM.dd HH:mm")
+        .withZone(ZoneId.systemDefault())
+        .format(Instant.ofEpochMilli(epochMillis))
