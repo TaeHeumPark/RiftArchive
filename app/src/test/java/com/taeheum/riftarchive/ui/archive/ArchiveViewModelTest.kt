@@ -25,6 +25,11 @@ class ArchiveViewModelTest {
         assertEquals(matches, matches.applyFilter(MatchFilter()))
     }
 
+    @Test fun filtersLossesOnly() {
+        val result = matches.applyFilter(MatchFilter(result = ResultFilter.LOSSES))
+        assertEquals(listOf("Jinx"), result.map { it.championName })
+    }
+
     private fun match(name: String, queue: Int, win: Boolean) = MatchSummary(
         name, "p", 1, 1800, queue, "16.5", 1, name, win,
         1, 1, 1, 100, 10000, 10,
