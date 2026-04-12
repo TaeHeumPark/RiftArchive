@@ -39,6 +39,7 @@ fun MatchListScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            item { ArchiveStatus(state) }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
