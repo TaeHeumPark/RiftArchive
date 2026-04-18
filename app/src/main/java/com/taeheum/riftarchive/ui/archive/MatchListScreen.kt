@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,11 +25,21 @@ fun MatchListScreen(
     state: ArchiveUiState,
     onSelect: (MatchSummary) -> Unit,
     onFilterChange: (MatchFilter) -> Unit,
+    onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        topBar = { TopAppBar(title = { Text("Rift Archive") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Rift Archive") },
+                actions = {
+                    TextButton(onClick = onRefresh, enabled = !state.isRefreshing) {
+                        Text(if (state.isRefreshing) "동기화 중" else "새로고침")
+                    }
+                },
+            )
+        },
     ) { padding ->
         LazyColumn(
             contentPadding = PaddingValues(

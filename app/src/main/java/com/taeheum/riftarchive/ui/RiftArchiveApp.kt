@@ -21,9 +21,9 @@ fun RiftArchiveApp(viewModel: ArchiveViewModel) {
             state = state,
             onSelect = { selected = it },
             onFilterChange = viewModel::setFilter,
+            onRefresh = viewModel::refresh,
         )
     } else {
         MatchDetailScreen(match = match, onBack = { selected = null })
     }
 }
-
