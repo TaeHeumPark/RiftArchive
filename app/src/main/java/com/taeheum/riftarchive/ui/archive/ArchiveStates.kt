@@ -16,7 +16,11 @@ fun ArchiveStatus(state: ArchiveUiState) {
     when {
         state.isLoading -> CircularProgressIndicator()
         state.errorMessage != null -> Text(
-            text = state.errorMessage,
+            text = if (state.matches.isEmpty()) {
+                state.errorMessage
+            } else {
+                "오프라인 저장 기록을 표시합니다: " + state.errorMessage
+            },
             modifier = Modifier.fillMaxWidth().padding(12.dp),
         )
         state.matches.isEmpty() -> Column(
@@ -29,4 +33,3 @@ fun ArchiveStatus(state: ArchiveUiState) {
         }
     }
 }
-
