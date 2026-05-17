@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.taeheum.riftarchive.domain.model.MatchSummary
 import com.taeheum.riftarchive.domain.model.queueTypeOf
 import java.time.Instant
@@ -24,7 +26,20 @@ fun MatchCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    val result = if (match.win) "승리" else "패배"
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics {
+                contentDescription = match.championName + ", " + result + ", " +
+                    "%d킬 %d데스 %d어시스트".format(
+                        match.kills,
+                        match.deaths,
+                        match.assists,
+                    )
+            }
+            .clickable(onClick = onClick),
+    ) {
         Row(
             modifier = Modifier.padding(14.dp),
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -36,7 +51,7 @@ fun MatchCard(
                 Text(formatMatchTime(match.gameStartedAt))
             }
             Column {
-                Text(if (match.win) "승리" else "패배", fontWeight = FontWeight.Bold)
+                Text(result, fontWeight = FontWeight.Bold)
                 Text("%d / %d / %d".format(match.kills, match.deaths, match.assists))
                 Text("CS %d".format(match.creepScore))
             }
