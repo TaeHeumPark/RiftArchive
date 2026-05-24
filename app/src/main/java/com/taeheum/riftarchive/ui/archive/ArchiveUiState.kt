@@ -20,14 +20,15 @@ data class ArchiveUiState(
     val errorMessage: String? = null,
 )
 
-fun List<MatchSummary>.applyFilter(selected: MatchFilter): List<MatchSummary> = filter {
+fun List<MatchSummary>.applyFilter(selected: MatchFilter): List<MatchSummary> = filter { match ->
     val queryMatches = selected.query.isBlank() ||
-        championName.contains(selected.query.trim(), ignoreCase = true)
-    val queueMatches = selected.queue == null || queueTypeOf(queueId) == selected.queue
+        match.championName.contains(selected.query.trim(), ignoreCase = true)
+    val queueMatches = selected.queue == null ||
+        queueTypeOf(match.queueId) == selected.queue
     val resultMatches = when (selected.result) {
         ResultFilter.ALL -> true
-        ResultFilter.WINS -> win
-        ResultFilter.LOSSES -> !win
+        ResultFilter.WINS -> match.win
+        ResultFilter.LOSSES -> !match.win
     }
     queryMatches && queueMatches && resultMatches
 }
