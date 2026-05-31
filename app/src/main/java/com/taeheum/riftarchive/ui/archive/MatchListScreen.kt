@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.taeheum.riftarchive.domain.model.MatchSummary
 import com.taeheum.riftarchive.domain.model.QueueType
+import com.taeheum.riftarchive.domain.model.archiveStats
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -53,6 +54,9 @@ fun MatchListScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item { ArchiveStatus(state) }
+            if (state.matches.isNotEmpty()) {
+                item { OverviewCard(archiveStats(state.matches)) }
+            }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
