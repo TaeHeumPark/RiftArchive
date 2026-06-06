@@ -85,6 +85,25 @@ fun MatchListScreen(
                             label = { Text("칼바람") },
                         )
                     }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ResultFilter.entries.forEach { result ->
+                            FilterChip(
+                                selected = state.filter.result == result,
+                                onClick = {
+                                    onFilterChange(state.filter.copy(result = result))
+                                },
+                                label = {
+                                    Text(
+                                        when (result) {
+                                            ResultFilter.ALL -> "전체 결과"
+                                            ResultFilter.WINS -> "승리"
+                                            ResultFilter.LOSSES -> "패배"
+                                        },
+                                    )
+                                },
+                            )
+                        }
+                    }
                 }
             }
             items(state.matches, key = { it.matchId }) { match ->
