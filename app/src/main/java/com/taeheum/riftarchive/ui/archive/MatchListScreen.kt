@@ -21,6 +21,8 @@ import androidx.compose.ui.unit.dp
 import com.taeheum.riftarchive.domain.model.MatchSummary
 import com.taeheum.riftarchive.domain.model.QueueType
 import com.taeheum.riftarchive.domain.model.archiveStats
+import java.time.Instant
+import java.time.ZoneId
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,9 +108,21 @@ fun MatchListScreen(
                     }
                 }
             }
-            items(state.matches, key = { it.matchId }) { match ->
-                MatchCard(match = match, onClick = { onSelect(match) })
+            state.matches
+                .groupBy { matchDay(it.gameStartedAt) }
+                .forEach { (day, matches) ->
+                    item(key = "day-" + day) { Text(day) }
+                    items(matches, key = { it.matchId }) { match ->
+                        MatchCard(match = match, onClick = { onSelect(match) })
+                    }
+                }
             }
         }
     }
 }
+
+private fun matchDay(epochMillis: Long): String =
+    Instant.ofEpochMilli(epochMillis)
+        .atZone(ZoneId.systemDefault())
+        .toLocalDate()
+        .toString()
