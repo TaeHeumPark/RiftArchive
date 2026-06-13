@@ -14,6 +14,8 @@ import androidx.compose.ui.unit.dp
 import com.taeheum.riftarchive.domain.model.MatchSummary
 import com.taeheum.riftarchive.domain.model.queueTypeOf
 import com.taeheum.riftarchive.ui.archive.ChampionIcon
+import com.taeheum.riftarchive.ui.formatDuration
+import com.taeheum.riftarchive.ui.formatKda
 
 @Composable
 fun MatchDetailScreen(match: MatchSummary, onBack: () -> Unit) {
@@ -30,12 +32,12 @@ fun MatchDetailScreen(match: MatchSummary, onBack: () -> Unit) {
                 Text(if (match.win) "승리" else "패배")
             }
         }
-        Text("K / D / A  %d / %d / %d".format(match.kills, match.deaths, match.assists))
+        Text("K / D / A  " + formatKda(match.kills, match.deaths, match.assists))
         Text("KDA  %.2f".format(match.kda))
         Text("CS  %d".format(match.creepScore))
         Text("골드  %,d".format(match.goldEarned))
         Text("시야 점수  %d".format(match.visionScore))
-        Text("게임 시간  %d분".format(match.durationSeconds / 60))
+        Text("게임 시간  " + formatDuration(match.durationSeconds))
         Text("패치  " + match.gameVersion)
     }
 }

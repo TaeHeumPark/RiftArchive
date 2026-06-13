@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.taeheum.riftarchive.domain.model.MatchSummary
 import com.taeheum.riftarchive.domain.model.queueTypeOf
+import com.taeheum.riftarchive.ui.formatKda
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -52,7 +53,7 @@ fun MatchCard(
             }
             Column {
                 Text(result, fontWeight = FontWeight.Bold)
-                Text("%d / %d / %d".format(match.kills, match.deaths, match.assists))
+                Text(formatKda(match.kills, match.deaths, match.assists))
                 Text("CS %d".format(match.creepScore))
             }
         }
