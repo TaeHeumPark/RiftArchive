@@ -25,6 +25,7 @@ class OfflineFirstRiftRepositoryTest {
         override fun observe(playerPuuid: String): Flow<List<MatchSummary>> = flowOf(rows)
         override suspend fun replaceOrInsert(matches: List<MatchSummary>) { rows = matches }
         override suspend fun latestTimestamp(playerPuuid: String): Long? = null
+        override suspend fun pruneBefore(playerPuuid: String, cutoff: Long): Int = 0
     }
 
     private fun sampleMatch() = MatchSummary(

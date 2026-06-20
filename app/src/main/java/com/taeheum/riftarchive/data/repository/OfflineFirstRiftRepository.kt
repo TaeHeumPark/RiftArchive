@@ -15,6 +15,8 @@ class OfflineFirstRiftRepository(
     override suspend fun refresh(playerPuuid: String): Result<Int> = runCatching {
         val matches = remote.fetch(playerPuuid)
         local.replaceOrInsert(matches)
+        val retentionMillis = 400L * 24 * 60 * 60 * 1000
+        local.pruneBefore(playerPuuid, System.currentTimeMillis() - retentionMillis)
         matches.size
     }
 }

@@ -17,4 +17,7 @@ interface MatchDao {
 
     @Query("DELETE FROM matches WHERE playerPuuid = :playerPuuid")
     suspend fun deleteByPlayer(playerPuuid: String)
+
+    @Query("DELETE FROM matches WHERE playerPuuid = :playerPuuid AND gameStartedAt < :cutoff")
+    suspend fun pruneBefore(playerPuuid: String, cutoff: Long): Int
 }
