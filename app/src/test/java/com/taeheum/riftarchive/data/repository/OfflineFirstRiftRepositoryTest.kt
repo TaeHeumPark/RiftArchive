@@ -18,14 +18,22 @@ class OfflineFirstRiftRepositoryTest {
         })
         assertEquals(1, repository.refresh("p").getOrThrow())
         assertEquals(listOf(match), local.rows)
+        assertEquals("p", local.prunedPlayer)
+        assert(local.prunedBefore > 0)
     }
 
     private class FakeLocal : MatchLocalDataSource {
         var rows = emptyList<MatchSummary>()
+        var prunedPlayer = ""
+        var prunedBefore = 0L
         override fun observe(playerPuuid: String): Flow<List<MatchSummary>> = flowOf(rows)
         override suspend fun replaceOrInsert(matches: List<MatchSummary>) { rows = matches }
         override suspend fun latestTimestamp(playerPuuid: String): Long? = null
-        override suspend fun pruneBefore(playerPuuid: String, cutoff: Long): Int = 0
+        override suspend fun pruneBefore(playerPuuid: String, cutoff: Long): Int {
+            prunedPlayer = playerPuuid
+            prunedBefore = cutoff
+            return 0
+        }
     }
 
     private fun sampleMatch() = MatchSummary(
