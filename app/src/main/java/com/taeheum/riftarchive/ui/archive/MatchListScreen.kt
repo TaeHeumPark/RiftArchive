@@ -57,7 +57,12 @@ fun MatchListScreen(
         ) {
             item { ArchiveStatus(state) }
             if (state.matches.isNotEmpty()) {
-                item { OverviewCard(archiveStats(state.matches)) }
+                item {
+                    OverviewCard(
+                        stats = archiveStats(state.matches),
+                        matches = state.matches,
+                    )
+                }
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
