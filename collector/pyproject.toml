@@ -12,8 +12,9 @@ dependencies = ["httpx>=0.27,<1"]
 [project.scripts]
 rift-backfill = "rift_collector.backfill:main"
 rift-sync = "rift_collector.sync_recent:main"
+rift-check = "rift_collector.healthcheck:main"
+
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["rift_collector*"]
-
