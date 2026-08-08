@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 from rift_collector.sync_core import collect_window
 from rift_collector.sync_recent import recent_window
+from rift_collector.backfill import build_parser, resolve_window
 
 
 class FakeRiot:
@@ -52,3 +53,9 @@ class SyncCoreTests(unittest.TestCase):
         start, end = recent_window(now, 36)
         self.assertEqual((end - start).total_seconds(), 36 * 3600)
         self.assertEqual(end, now)
+
+    def test_backfill_accepts_exact_utc_dates(self) -> None:
+        args = build_parser().parse_args(["--start", "2025-08-01", "--end", "2026-08-01"])
+        start, end = resolve_window(args, datetime(2026, 8, 8, tzinfo=timezone.utc))
+        self.assertEqual(start.date().isoformat(), "2025-08-01")
+        self.assertEqual(end.date().isoformat(), "2026-08-01")
