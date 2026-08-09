@@ -123,7 +123,6 @@ fun MatchListScreen(
                 }
             }
         }
-    }
 }
 
 private fun matchDay(epochMillis: Long): String =
