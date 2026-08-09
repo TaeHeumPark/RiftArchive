@@ -16,8 +16,8 @@ android {
         applicationId = "com.taeheum.riftarchive"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 10
+        versionName = "1.0.0"
         buildConfigField("String", "SUPABASE_URL", "\"${secret("SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"${secret("SUPABASE_PUBLISHABLE_KEY")}\"")
         buildConfigField("String", "DEFAULT_PLAYER_PUUID", "\"${secret("DEFAULT_PLAYER_PUUID")}\"")

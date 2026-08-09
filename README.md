@@ -1,5 +1,8 @@
 # Rift Archive
 
+Version 1.0 includes the Android archive, one-year backfill, configurable recent
+sync, free-tier database schema, offline cache, and automated verification.
+
 Rift Archive is an Android app for browsing a League of Legends player's match
 history over longer periods than a typical recent-match screen. A small
 collector retrieves matches from Riot's official API, stores compact summaries
